@@ -1,111 +1,92 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Total Coloring Conjecture for Complete Graphs (Behzad-Chartrand-Cooper 1967) in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization proving that every complete graph K_n
-    satisfies chi''(K_n) <= Delta(K_n) + 2 via explicit modular total colorings for odd orders
-    m >= n. Matches TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
-    from google-deepmind/formal-conjectures verbatim.
+  name: Total Coloring Conjecture for Complete Graphs (Behzad-Chartrand-Cooper 1967) in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization proving that every complete graph
+    K_n satisfies chi''(K_n) <= Delta(K_n) + 2 via explicit modular total colorings for odd orders m >=
+    n. Matches TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph from google-deepmind/formal-conjectures
+    verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C15"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
 sources:
-  - title: "The Colour Numbers of Complete Graphs"
-    authors:
-      - "Mehdi Behzad"
-      - "Gary Chartrand"
-      - "John K. Cooper Jr."
-    id: "doi:10.1112/jlms/s1-42.1.226"
-    type: "paper"
-    location: "https://doi.org/10.1112/jlms/s1-42.1.226"
-    relationship: "formalizes"
-    note: >-
-      Journal of the London Mathematical Society s1-42 (1967), 226-228. Determines the total
-      chromatic number of complete graphs K_n (n for odd n and n + 1 for even n), verifying the
-      total coloring conjecture chi''(K_n) <= Delta(K_n) + 2. This Lean 4 formalization constructs
-      an explicit m-total coloring of K_n for every odd m >= n by assigning vertex v color
-      (2v) mod m and edge {u, v} color (u + v) mod m.
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: The Colour Numbers of Complete Graphs
+  authors:
+  - Mehdi Behzad
+  - Gary Chartrand
+  - John K. Cooper Jr.
+  id: doi:10.1112/jlms/s1-42.1.226
+  type: paper
+  location: https://doi.org/10.1112/jlms/s1-42.1.226
+  relationship: formalizes
+  note: Journal of the London Mathematical Society s1-42 (1967), 226-228. Determines the total chromatic
+    number of complete graphs K_n (n for odd n and n + 1 for even n), verifying the total coloring conjecture
+    chi''(K_n) <= Delta(K_n) + 2. This Lean 4 formalization constructs an explicit m-total coloring of
+    K_n for every odd m >= n by assigning vertex v color (2v) mod m and edge {u, v} color (u + v) mod
+    m.
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/TotalColoringConjecture.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
-      and inlined SimpleGraph.IsTotalColoring, TotalColorable, and totalChromaticNumber definitions
-      from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/TotalColouring.lean match
-      google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Wikipedia/TotalColoringConjecture.lean
+  relationship: builds-on
+  note: The theorem declaration TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
+    and inlined SimpleGraph.IsTotalColoring, TotalColorable, and totalChromaticNumber definitions from
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/TotalColouring.lean match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
 status:
-  scope: >-
-    Proves TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
-    unconditionally without sorry, native_decide, or custom axioms.
+  scope: Proves TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph unconditionally
+    without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized
-        the 122-line proof from scratch using only targeted Mathlib imports; coordination,
-        originality audit, Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo
-        with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement and the odd-modulus
-        modular coloring outline, enforced strict originality and standard-axiom constraints, and
-        ran independent kernel and comparator verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      122-line proof from scratch using only targeted Mathlib imports; coordination, originality audit,
+      Lean 4.35.0-rc2 packaging, and independent verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement and the odd-modulus
+      modular coloring outline, enforced strict originality and standard-axiom constraints, and ran independent
+      kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration and supporting SimpleGraph total-coloring definitions match
-    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim
-    in namespace and type. No hypotheses were added, strengthened, or weakened.
-
+  divergences: The theorem declaration and supporting SimpleGraph total-coloring definitions match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "TotalColoringConjecture"
+  namespace: TotalColoringConjecture
   statements:
-    - source: "Behzad-Chartrand-Cooper (1967) / FormalConjectures Wikipedia/TotalColoringConjecture.lean"
-      lean: "TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name of
-        TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph; proved using
-        only [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Behzad-Chartrand-Cooper (1967) / FormalConjectures Wikipedia/TotalColoringConjecture.lean
+    lean: TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name of TotalColoringConjecture.total_coloring_conjecture.variants.complete_graph;
+      proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
